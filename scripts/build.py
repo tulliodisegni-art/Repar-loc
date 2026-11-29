@@ -8,6 +8,7 @@ shutil.copytree(root / "web", out)
 
 page = (root / "src" / "reparloc.html").read_text(encoding="utf-8")
 head = """<link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Signaler, autoriser, organiser et suivre une réparation au même endroit, entre locataire, propriétaire et artisan."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Répar&#39;Loc – Suivi des réparations"><meta property="og:description" content="Signaler, autoriser, organiser et suivre une réparation au même endroit, entre locataire, propriétaire et artisan."><meta property="og:url" content="https://tulliodisegni-art.github.io/Repar-loc/"><meta property="og:image" content="https://tulliodisegni-art.github.io/Repar-loc/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
