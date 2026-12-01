@@ -7,7 +7,7 @@
 <title>Répar'Loc</title>
 <style>
 :root{
-  --green:#1f5a3d; --green-2:#2e7350; --green-soft:#e6f0ea; --bg:#f6f4ee; --amber:#f2b84b; --amber-soft:#fdf3dd; --card:#fff; --line:#dde3df;
+  --green:#1f5a3d; --green-2:#2e7350; --green-soft:#e6f0ea; --bg:#f3f6f4; --amber:#f2b84b; --amber-soft:#fdf3dd; --card:#fff; --line:#dde3df;
   --text:#1b2620; --muted:#5d6b63; --danger:#b3261e; --danger-soft:#fbe9e7; --warn:#8a5a00; --warn-soft:#fff4d6;
   --info:#24548f; --info-soft:#e5eef9; --violet:#5b3f8f; --violet-soft:#efe9f8; --r:14px;
 }
@@ -1150,8 +1150,8 @@ function viewMenu(){
   <button class="btn block" data-act="go" data-view="notifs">Notifications${n ? ` (${n} non lue${n > 1 ? 's' : ''})` : ''}</button>
   ${window.Gate && window.Gate.isOwner && window.Gate.isOwner() ? `<button class="btn block" data-act="gate-invite">Inviter quelqu'un dans l'appli (code d'accès)</button>` : ''}</div>
   <h2>Espace utilisé</h2>
-  <div class="seg" style="grid-template-columns:1fr 1fr"><button data-act="mode" data-mode="demo" aria-pressed="${!isShared()}">Démo</button><button data-act="mode" data-mode="shared" aria-pressed="${isShared()}">Mon vrai compte</button></div>
-  <p class="muted small">La démo reste sur ce téléphone avec des données fictives. Votre vrai compte partage les dossiers avec votre propriétaire, vos locataires ou vos professionnels.</p>`;
+  <div class="seg" style="grid-template-columns:1fr 1fr"><button data-act="mode" data-mode="demo" aria-pressed="${!isShared()}">Démo</button><button data-act="mode" data-mode="shared" aria-pressed="${isShared()}">Mon compte</button></div>
+  <p class="muted small">La démo reste sur ce téléphone avec des données fictives. Votre compte partage les dossiers avec votre propriétaire, vos locataires ou vos professionnels.</p>`;
   if (!isShared()){
     s += `<h2>Données de démonstration</h2><div class="btns"><button class="btn block" data-act="reset" data-kind="examples">Recharger les exemples</button><button class="btn block danger" data-act="reset" data-kind="empty">Repartir d'une démo vide</button></div>
     <p class="muted small">Sauvegarde dans ce navigateur uniquement${storageOk ? '' : ' (indisponible ici)'} : elle peut être effacée par le téléphone et n'est pas une sauvegarde durable.</p>`;
@@ -1257,7 +1257,7 @@ function viewGuide(){
   <p class="small">À essayer aussi : un professionnel qui décline, un devis refusé ou à modifier, un créneau refusé, un rendez-vous reprogrammé, un problème qui persiste, une demande classée avec un motif.</p></div>
   <div class="sec"><h3>Lire un dossier</h3><p>Chaque dossier affiche son <b>statut</b>, <b>la personne qui doit agir</b>, <b>la prochaine action</b> et la <b>date de mise à jour</b>. Le cadre vert « À vous d’agir » signale ce qui vous attend.</p>
   <details><summary>Les statuts</summary><ul>${Object.values(ST).map(v => `<li>${esc(v)}</li>`).join('')}</ul><p class="small">La proposition (devis) et le rendez-vous ont chacun leur propre état, affiché dans le dossier.</p></details></div>
-  <div class="sec"><h3>Utiliser Répar'Loc pour de vrai</h3>
+  <div class="sec"><h3>Passer de la démo à votre compte</h3>
   <ol class="steps">
    <li>Ouvrez l'appli installée (<a href="${esc(APP_LINK)}">${esc(APP_LINK)}</a>), choisissez votre rôle puis « Créer mon compte ».</li>
    <li><b>Propriétaire</b> : onglet Logements, ajoutez un logement et vos professionnels. Un <b>code d'invitation</b> est créé pour chacun.</li>
