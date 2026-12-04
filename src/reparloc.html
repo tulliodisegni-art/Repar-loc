@@ -68,8 +68,10 @@ p{margin:6px 0}
 .kv dd{margin:0 0 6px}
 label.lab{display:block;font-weight:600;margin:14px 0 6px}
 .hint{font-size:14px;color:var(--muted);margin:-2px 0 6px}
-input[type=text],input[type=number],input[type=date],select,textarea{width:100%;min-height:48px;border:1px solid #b9c4be;border-radius:10px;padding:10px 12px;background:#fff;max-width:100%}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;min-height:48px;border:1px solid #b9c4be;border-radius:10px;padding:10px 12px;background:#fff;max-width:100%}
 textarea{min-height:100px;resize:vertical}
+.pw{position:relative;display:block}.pw input{padding-right:96px}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);min-height:40px;padding:6px 12px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--green);cursor:pointer}
 input:focus,select:focus,textarea:focus{outline:3px solid #9cc7ae;border-color:var(--green)}
 .err{color:var(--danger);font-size:14.5px;font-weight:600;margin-top:4px}
 .err:empty{display:none}
@@ -637,7 +639,7 @@ function confirmBox(title, text, label, fn, danger){ openModal(title, `<p>${text
 
 /* ---------- Champs de formulaire ---------- */
 const fArea = (name, label, o = {}) => `<label class="lab" for="f-${name}">${esc(label)}${o.req ? '' : ' <span class="muted small">(facultatif)</span>'}</label>${o.hint ? `<div class="hint">${esc(o.hint)}</div>` : ''}<textarea id="f-${name}" name="${name}" maxlength="${o.max || 1500}">${esc(o.value || '')}</textarea><div class="err" data-err="${name}"></div>`;
-const fText = (name, label, o = {}) => `<label class="lab" for="f-${name}">${esc(label)}${o.req ? '' : ' <span class="muted small">(facultatif)</span>'}</label>${o.hint ? `<div class="hint">${esc(o.hint)}</div>` : ''}<input type="${o.type || 'text'}" id="f-${name}" name="${name}" value="${esc(o.value || '')}" ${o.attrs || ''} maxlength="${o.max || 120}"><div class="err" data-err="${name}"></div>`;
+const fText = (name, label, o = {}) => `<label class="lab" for="f-${name}">${esc(label)}${o.req ? '' : ' <span class="muted small">(facultatif)</span>'}</label>${o.hint ? `<div class="hint">${esc(o.hint)}</div>` : ''}${o.type === 'password' ? '<span class="pw">' : ''}<input type="${o.type || 'text'}" id="f-${name}" name="${name}" value="${esc(o.value || '')}" ${o.attrs || ''} maxlength="${o.max || 120}">${o.type === 'password' ? `<button type="button" class="pw-eye" data-act="pw-eye" aria-pressed="false" aria-controls="f-${name}">Afficher</button></span>` : ''}<div class="err" data-err="${name}"></div>`;
 const tooShort = (v, n) => !v || v.trim().length < n;
 
 /* ---------- Actions métier ---------- */
@@ -1662,6 +1664,7 @@ document.addEventListener('click', async ev => {
   const act = t.dataset.act;
   if (act === 'modal-bg'){ if (ev.target === t) closeModal(); return; }
   if (act === 'modal-close'){ closeModal(); return; }
+  if (act === 'pw-eye'){ const p = document.getElementById(t.getAttribute('aria-controls')); if (p){ const show = p.type === 'password'; p.type = show ? 'text' : 'password'; t.textContent = show ? 'Masquer' : 'Afficher'; t.setAttribute('aria-pressed', String(show)); p.focus(); } return; }
   if (act === 'go'){ go(t.dataset.view); return; }
   if (act === 'push-on'){ pushEnable(); return; }
   if (act === 'push-off'){ pushDisable(false); return; }
